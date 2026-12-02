@@ -48,7 +48,7 @@ echo '{"show_cost": false}' | claude plugin configure cc-discord-presence@cc-dis
 | Option | Default | Description |
 | --- | --- | --- |
 | `enabled` | `true` | Turns the plugin on or off |
-| `discord_app_id` | built-in app | Discord application ID. Empty turns publishing off |
+| `discord_app_id` | `1577430904337465375` | Discord application ID. Empty turns publishing off |
 | `activity_name` | `Claude` | Activity title. Empty uses the Discord application's name |
 | `large_image` | animated spinner | Image shown beside the activity: an `https://` URL or an art asset key. Empty for none |
 | `show_model` | `true` | Show the model |
@@ -64,7 +64,7 @@ echo '{"show_cost": false}' | claude plugin configure cc-discord-presence@cc-dis
 
 ### Your own Discord application
 
-The built-in application works without setup. To use your own, create one in the [Discord Developer Portal](https://discord.com/developers/applications) and set `discord_app_id` to its Application ID. Discord shows the application's name wherever it ignores `activity_name`.
+The default application (`1577430904337465375`) works without setup. To use your own, create one in the [Discord Developer Portal](https://discord.com/developers/applications) and set `discord_app_id` to its Application ID. Discord shows the application's name wherever it ignores `activity_name`.
 
 Art assets uploaded in the Developer Portal are static PNG or JPG only. An animated GIF has to be given as a public `https://` URL.
 
