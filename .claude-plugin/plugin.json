@@ -1,7 +1,7 @@
 {
   "name": "cc-discord-presence",
   "displayName": "Discord Rich Presence for Claude Code",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shows the active Claude Code session (activity, model, context usage, effort, usage limits, cost and elapsed time) as Discord Rich Presence through a local zero-dependency IPC bridge.",
   "repository": "https://github.com/mertemr/cc-discord-presence",
   "author": {
