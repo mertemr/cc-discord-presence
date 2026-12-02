@@ -1,0 +1,15 @@
+# Claude Code generated type declarations and local dev state
+.claude-plugin/types/
+tsconfig.json
+
+# Node
+node_modules/
+
+# Logs and OS artifacts
+*.log
+.DS_Store
+Thumbs.db
+
+# Local only
+.claude/
+scripts/

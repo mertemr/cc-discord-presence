@@ -1,0 +1,20 @@
+{
+  "name": "cc-discord-presence",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Code mod that publishes session metadata as Discord Rich Presence (zero runtime dependencies).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "cc-discord-bridge": "src/discord/cc-discord-bridge.mjs"
+  },
+  "scripts": {
+    "test": "npm run test:bridge && npm run test:mod",
+    "test:bridge": "node --test tests/bridge/*.test.mjs",
+    "test:mod": "claude plugin test .",
+    "validate": "claude plugin validate ."
+  }
+}

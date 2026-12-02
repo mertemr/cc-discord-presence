@@ -1,0 +1,12 @@
+{
+  "name": "cc-discord-presence",
+  "owner": { "name": "Mert Emirimam" },
+  "description": "Marketplace for cc-discord-presence.",
+  "plugins": [
+    {
+      "name": "cc-discord-presence",
+      "source": "./",
+      "description": "Discord Rich Presence for Claude Code sessions via a local zero-dependency IPC bridge."
+    }
+  ]
+}

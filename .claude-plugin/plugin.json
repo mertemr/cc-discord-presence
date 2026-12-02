@@ -1,0 +1,113 @@
+{
+  "name": "cc-discord-presence",
+  "displayName": "Discord Rich Presence for Claude Code",
+  "version": "0.1.0",
+  "description": "Shows the active Claude Code session (activity, model, context usage, effort, usage limits, cost and elapsed time) as Discord Rich Presence through a local zero-dependency IPC bridge.",
+  "repository": "https://github.com/mertemr/cc-discord-presence",
+  "author": {
+    "name": "Mert Emirimam"
+  },
+  "license": "MIT",
+  "keywords": [
+    "discord",
+    "rich-presence",
+    "discord-ipc",
+    "status",
+    "cc"
+  ],
+  "userConfig": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Enable Rich Presence",
+      "description": "Enable or disable Discord Rich Presence updates",
+      "default": true
+    },
+    "enable_cli": {
+      "type": "boolean",
+      "title": "Enable in Claude Code CLI",
+      "description": "Publish Rich Presence when running in terminal / Claude Code CLI",
+      "default": true
+    },
+    "enable_desktop": {
+      "type": "boolean",
+      "title": "Enable in Claude Desktop",
+      "description": "Collect session metadata in Claude Desktop's Code tab. Publishing to Discord from Desktop is not supported yet (process spawning is CLI-only).",
+      "default": true
+    },
+    "discord_app_id": {
+      "type": "string",
+      "title": "Discord Application ID",
+      "description": "Discord Developer Portal Application ID used for the IPC connection.",
+      "default": "1577430904337465375"
+    },
+    "activity_name": {
+      "type": "string",
+      "title": "Activity Name",
+      "description": "Title Discord shows for the activity instead of the application's name. Leave empty to use the Discord application's name.",
+      "default": "Claude"
+    },
+    "show_model": {
+      "type": "boolean",
+      "title": "Show Model",
+      "description": "Display the active Claude model in Discord Rich Presence",
+      "default": true
+    },
+    "show_context": {
+      "type": "boolean",
+      "title": "Show Context Usage",
+      "description": "Display context window usage (tokens and percentage)",
+      "default": true
+    },
+    "show_effort": {
+      "type": "boolean",
+      "title": "Show Effort Level",
+      "description": "Display the active reasoning effort level when available",
+      "default": true
+    },
+    "show_rate_limit": {
+      "type": "boolean",
+      "title": "Show Usage Limits",
+      "description": "Display the five-hour and weekly usage limits (subscription accounts only)",
+      "default": true
+    },
+    "show_cost": {
+      "type": "boolean",
+      "title": "Show Session Cost",
+      "description": "Display the session's estimated cost, as /cost reports it",
+      "default": true
+    },
+    "large_image": {
+      "type": "string",
+      "title": "Large Image",
+      "description": "Discord art asset key or https image URL (an animated GIF works) shown beside the activity. Empty for none",
+      "default": "https://raw.githubusercontent.com/mertemr/cc-discord-presence/main/assets/cc-spinner.gif"
+    },
+    "show_duration": {
+      "type": "boolean",
+      "title": "Show Session Duration",
+      "description": "Display elapsed time since the session started",
+      "default": true
+    },
+    "idle_behavior": {
+      "type": "string",
+      "title": "Idle Behavior",
+      "description": "How Rich Presence behaves when the session becomes idle",
+      "options": [
+        "show_idle",
+        "hide_presence"
+      ],
+      "default": "show_idle"
+    },
+    "update_interval_sec": {
+      "type": "number",
+      "title": "Update Interval (seconds)",
+      "description": "How often Rich Presence refreshes while the session is active",
+      "default": 15,
+      "min": 5,
+      "max": 300
+    }
+  },
+  "network": {
+    "hosts": []
+  }
+}

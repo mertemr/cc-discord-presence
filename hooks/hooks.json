@@ -1,0 +1,6 @@
+{
+  "description": "cc-discord-presence: session metadata tracker and Discord Rich Presence bridge controller",
+  "modules": [
+    "./register.ts"
+  ]
+}
