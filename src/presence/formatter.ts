@@ -59,6 +59,8 @@ export interface PresenceConfig {
   showCost: boolean;
   /** Discord art asset key or https URL for the large image; empty for none. */
   largeImage: string;
+  /** Small image shown over the large one only while Claude is working; empty for none. */
+  workingImage: string;
   showDuration: boolean;
   idleBehavior: 'show_idle' | 'hide_presence';
   updateIntervalSec: number;
@@ -76,11 +78,16 @@ export interface DiscordActivityPayload {
   assets?: {
     large_image: string;
     large_text?: string;
+    small_image?: string;
+    small_text?: string;
   };
 }
 
-/** The animated spinner shipped in this repository, served by GitHub. */
+/** The default Discord application's icon. */
 export const DEFAULT_LARGE_IMAGE =
+  'https://cdn.discordapp.com/app-icons/1577430904337465375/6685aa7a23e6b4a9f9efd6d17c01a0a0.png?size=512';
+/** The animated spinner shipped in this repository, served by GitHub. */
+export const DEFAULT_WORKING_IMAGE =
   'https://raw.githubusercontent.com/mertemr/cc-discord-presence/main/assets/cc-spinner.gif';
 
 /**
@@ -100,6 +107,7 @@ export function resolveConfig(options: Record<string, unknown> | undefined): Pre
     showRateLimit: options?.show_rate_limit !== false,
     showCost: options?.show_cost !== false,
     largeImage: typeof options?.large_image === 'string' ? options.large_image.trim() : DEFAULT_LARGE_IMAGE,
+    workingImage: typeof options?.working_image === 'string' ? options.working_image.trim() : DEFAULT_WORKING_IMAGE,
     showDuration: options?.show_duration !== false,
     idleBehavior: options?.idle_behavior === 'hide_presence' ? 'hide_presence' : 'show_idle',
     updateIntervalSec: Math.max(5, Math.min(300, Math.round(intervalRaw))),
@@ -242,7 +250,8 @@ function discordText(value: string): string {
  * Layout (Discord shows `name`, or the application's name, above these lines):
  *   details: "<environment> · <activity> · <limits>"  e.g. "Claude Code · Working · 5h 23% · 7d 41%"
  *   state:   "<model> · Context <used>/<window> (<pct>%) · Effort <level> · <cost>"
- *   large image: config.largeImage (asset key or https URL, may be an animated GIF)
+ *   large image: config.largeImage (asset key or https URL)
+ *   small image: config.workingImage, only while working (may be an animated GIF)
  *   elapsed: timestamps.start (Unix ms), counted by Discord itself
  *
  * The payload depends only on session metadata, never on the current time, so an
@@ -294,6 +303,10 @@ export function buildDiscordActivity(
   };
   if (config.largeImage.length >= 2) {
     payload.assets = { large_image: config.largeImage, large_text: 'Claude Code' };
+    if (snapshot.activity === 'working' && config.workingImage.length >= 2) {
+      payload.assets.small_image = config.workingImage;
+      payload.assets.small_text = 'Working';
+    }
   }
   if (config.activityName.length >= 2) {
     payload.name = discordText(config.activityName);

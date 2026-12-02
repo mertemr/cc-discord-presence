@@ -2,6 +2,7 @@ import { expect, mock, test } from 'claude-code/testing';
 import type { On } from 'claude-code';
 import {
   DEFAULT_LARGE_IMAGE,
+  DEFAULT_WORKING_IMAGE,
   buildDiscordActivity,
   formatElapsed,
   formatModelName,
@@ -159,9 +160,20 @@ test('formatter formats tokens, model versions, elapsed duration, and the Discor
   expect(quiet?.details).toBe('Claude Code · Working');
   expect(quiet?.state).toBe('Claude Sonnet 4.6 · Context 32k/200k (16%) · Effort High');
   // The large image (asset key or https URL, e.g. an animated GIF) is only sent when configured.
-  expect(payload?.assets?.large_image).toBe(DEFAULT_LARGE_IMAGE);
+  // The app icon is always the large image; the spinner is the small one, only while working.
+  expect(payload?.assets).toEqual({
+    large_image: DEFAULT_LARGE_IMAGE,
+    large_text: 'Claude Code',
+    small_image: DEFAULT_WORKING_IMAGE,
+    small_text: 'Working',
+  });
+  expect(buildDiscordActivity({ ...base, activity: 'idle' }, cfg)?.assets).toEqual({
+    large_image: DEFAULT_LARGE_IMAGE,
+    large_text: 'Claude Code',
+  });
+  expect(buildDiscordActivity(base, resolveConfig({ working_image: '' }))?.assets?.small_image).toBe(undefined);
   expect('assets' in (buildDiscordActivity(base, resolveConfig({ large_image: '' })) ?? {})).toBe(false);
-  expect(buildDiscordActivity(base, resolveConfig({ large_image: 'https://example.com/spin.gif' }))?.assets).toEqual({
+  expect(buildDiscordActivity(base, resolveConfig({ large_image: 'https://example.com/spin.gif', working_image: '' }))?.assets).toEqual({
     large_image: 'https://example.com/spin.gif',
     large_text: 'Claude Code',
   });
@@ -254,6 +266,8 @@ test('CLI session spawns the bridge safely and pushes presence only when it chan
   await clock.settle();
   expect(fake.posts.length).toBe(2);
   expect((fake.posts[1]?.body as { activity: { details: string } }).activity.details).toBe('Claude Code · Working');
+  // The spinner appears as the small image only while working.
+  expect((fake.posts[1]?.body as { activity: { assets: { small_image?: string } } }).activity.assets.small_image).toBe(DEFAULT_WORKING_IMAGE);
 
   // Periodic refresh ticks with unchanged metadata send nothing.
   await clock.advance(15_000 * 3);

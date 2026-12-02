@@ -76,11 +76,17 @@
       "description": "Display the session's estimated cost, as /cost reports it",
       "default": true
     },
+    "working_image": {
+      "type": "string",
+      "title": "Working Image",
+      "description": "Small image shown over the large image only while Claude is working: art asset key or https URL (an animated GIF works). Empty for none",
+      "default": "https://raw.githubusercontent.com/mertemr/cc-discord-presence/main/assets/cc-spinner.gif"
+    },
     "large_image": {
       "type": "string",
       "title": "Large Image",
-      "description": "Discord art asset key or https image URL (an animated GIF works) shown beside the activity. Empty for none",
-      "default": "https://raw.githubusercontent.com/mertemr/cc-discord-presence/main/assets/cc-spinner.gif"
+      "description": "Image shown beside the activity: Discord art asset key or https image URL. Defaults to the default application's icon. Empty for none",
+      "default": "https://cdn.discordapp.com/app-icons/1577430904337465375/6685aa7a23e6b4a9f9efd6d17c01a0a0.png?size=512"
     },
     "show_duration": {
       "type": "boolean",

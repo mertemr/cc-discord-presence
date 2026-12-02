@@ -50,7 +50,8 @@ echo '{"show_cost": false}' | claude plugin configure cc-discord-presence@cc-dis
 | `enabled` | `true` | Turns the plugin on or off |
 | `discord_app_id` | `1577430904337465375` | Discord application ID. Empty turns publishing off |
 | `activity_name` | `Claude` | Activity title. Empty uses the Discord application's name |
-| `large_image` | animated spinner | Image shown beside the activity: an `https://` URL or an art asset key. Empty for none |
+| `large_image` | application icon | Image shown beside the activity: an `https://` URL or an art asset key. Empty for none |
+| `working_image` | animated spinner | Small image shown over the large one only while Claude is working. Empty for none |
 | `show_model` | `true` | Show the model |
 | `show_context` | `true` | Show context window usage |
 | `show_effort` | `true` | Show the effort level |
